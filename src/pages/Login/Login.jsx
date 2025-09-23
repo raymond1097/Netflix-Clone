@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import './Login.css'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/logo2.png'
 import { login, signUp } from '../../firebase'
 import netflix_spinner from '../../assets/netflix_spinner.gif'
 
 const Login = () => {
 
   // State Variables
-  const [signState, setSignState] = useState("Sign In")
+  const [signState, setSignState] = useState("Demo Sign In")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -17,7 +17,7 @@ const Login = () => {
     event.preventDefault() //Prevents form’s default reload
     setLoading(true)
 
-    if (signState === "Sign In") {
+    if (signState === "Demo Sign In") {
       await login(email, password)
     } else {
       await signUp(name, email, password)
@@ -34,7 +34,7 @@ const Login = () => {
       <div className='login-form'>
         <h1>{signState}</h1>
         <form>
-          {signState === "Sign Up" ? 
+          {signState === "Demo Sign Up" ? 
           <input value={name} onChange={(e) => {setName(e.target.value)}} type="text" placeholder='Your Name'/> : <></>}
           <input value={email} onChange={(e) => {setEmail(e.target.value)}} type="email" placeholder='Email'/>
           <input value={password} onChange={(e) => {setPassword(e.target.value)}} type="password" placeholder='Password'/>
